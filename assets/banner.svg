@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 230" width="920" height="230" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Booru Tag Processor banner">
+  <!-- Clean GitHub-native surface -->
+  <rect width="920" height="230" rx="12" fill="#0d1117"/>
+  <rect x="0.75" y="0.75" width="918.5" height="228.5" rx="11.25" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Left Column (x=36..492, width 456px) -->
+  <g transform="translate(36, 26)">
+    <!-- Title -->
+    <text x="0" y="30" fill="#f0f6fc" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-0.6">
+      Booru Tag Processor
+    </text>
+
+    <!-- Subtitle -->
+    <text x="0" y="58" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400">
+      Tag autocomplete CSVs &amp; wildcard packs for A1111, ComfyUI &amp; Krita
+    </text>
+
+    <!-- Provider Pills (3x2 grid = 452px wide, aligned with column) -->
+    <g transform="translate(0, 78)" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600">
+      <!-- Row 1 -->
+      <g transform="translate(0, 0)">
+        <rect width="144" height="30" rx="6" fill="#291d0e" stroke="#f59e0b" stroke-opacity="0.75" stroke-width="1.2"/>
+        <circle cx="18" cy="15" r="3.5" fill="#f59e0b"/>
+        <text x="80" y="19.5" text-anchor="middle" fill="#fde68a">danbooru</text>
+      </g>
+      <g transform="translate(154, 0)">
+        <rect width="144" height="30" rx="6" fill="#0b223d" stroke="#fcb134" stroke-opacity="0.75" stroke-width="1.2"/>
+        <circle cx="18" cy="15" r="3.5" fill="#fcb134"/>
+        <text x="80" y="19.5" text-anchor="middle" fill="#fef08a">e621</text>
+      </g>
+      <g transform="translate(308, 0)">
+        <rect width="144" height="30" rx="6" fill="#0d2236" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="1.2"/>
+        <circle cx="18" cy="15" r="3.5" fill="#38bdf8"/>
+        <text x="80" y="19.5" text-anchor="middle" fill="#bae6fd">gelbooru</text>
+      </g>
+
+      <!-- Row 2 -->
+      <g transform="translate(0, 40)">
+        <rect width="144" height="30" rx="6" fill="#0f2618" stroke="#6ee787" stroke-opacity="0.75" stroke-width="1.2"/>
+        <circle cx="18" cy="15" r="3.5" fill="#6ee787"/>
+        <text x="80" y="19.5" text-anchor="middle" fill="#bbf7d0">rule34</text>
+      </g>
+      <g transform="translate(154, 40)">
+        <rect width="144" height="30" rx="6" fill="#2c141a" stroke="#fb7185" stroke-opacity="0.75" stroke-width="1.2"/>
+        <circle cx="18" cy="15" r="3.5" fill="#fb7185"/>
+        <text x="80" y="19.5" text-anchor="middle" fill="#fecdd3">yande.re</text>
+      </g>
+      <g transform="translate(308, 40)">
+        <rect width="144" height="30" rx="6" fill="#211530" stroke="#c084fc" stroke-opacity="0.75" stroke-width="1.2"/>
+        <circle cx="18" cy="15" r="3.5" fill="#c084fc"/>
+        <text x="80" y="19.5" text-anchor="middle" fill="#e9d5ff">konachan</text>
+      </g>
+    </g>
+
+    <!-- Bottom Caption -->
+    <text x="0" y="176" fill="#8b949e" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400">
+      Guided wizard · Instant tag search · Wildcard &amp; CSV exports
+    </text>
+  </g>
+
+  <!-- Right CSV Preview Panel (x=520..884, 364x182, 28px gutter) -->
+  <g transform="translate(520, 24)">
+    <rect width="364" height="182" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+
+    <!-- File Header -->
+    <line x1="0" y1="32" x2="364" y2="32" stroke="#30363d" stroke-width="1"/>
+    <text x="14" y="20.5" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600">
+      danbooru_e621_merged.csv
+    </text>
+
+    <!-- Table Header -->
+    <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#6e7681">
+      <text x="14" y="52">TAG</text>
+      <text x="124" y="52">COUNT</text>
+      <text x="218" y="52">ALIASES</text>
+    </g>
+    <line x1="14" y1="60" x2="350" y2="60" stroke="#21262d" stroke-width="1"/>
+
+    <!-- Table Rows -->
+    <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12">
+      <rect x="10" y="68" width="344" height="30" rx="4" fill="#0d1117"/>
+      <text x="18" y="87" fill="#58a6ff">1girl</text>
+      <text x="124" y="87" fill="#e6edf3">5,240,110</text>
+      <text x="218" y="87" fill="#8b949e">girl, 1_girl</text>
+
+      <rect x="10" y="104" width="344" height="30" rx="4" fill="#0d1117" fill-opacity="0.55"/>
+      <text x="18" y="123" fill="#58a6ff">long_hair</text>
+      <text x="124" y="123" fill="#e6edf3">4,180,420</text>
+      <text x="218" y="123" fill="#8b949e">longhair</text>
+
+      <rect x="10" y="140" width="344" height="30" rx="4" fill="#0d1117"/>
+      <text x="18" y="159" fill="#fcb134">anthro</text>
+      <text x="124" y="159" fill="#e6edf3">3,410,890</text>
+      <text x="218" y="159" fill="#8b949e">furry, fur</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+[build]
+sites = "danbooru,e621"
+merge_mode = "sum"
+min_posts = 25
+aliases = true
+dbr_deleted_aliases = true
+e6_pending_aliases = false
+e6_deleted_aliases = true
+krita = true
+danbooru_user_id = -1
+keyset = false
+snapshot = false
+parquet = false
+implications = false
