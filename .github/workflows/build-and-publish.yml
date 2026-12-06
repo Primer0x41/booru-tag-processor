@@ -1,0 +1,63 @@
+name: Monthly Tag List Build
+
+on:
+  schedule:
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install package and dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Build tag lists
+        env:
+          DANBOORU_USER_ID: ${{ vars.DANBOORU_USER_ID || '-1' }}
+        run: |
+          tagproc run \
+            --config .github/ci_default.toml \
+            --danbooru-user-id "${DANBOORU_USER_ID}" \
+            --json-summary > raw_summary.json
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(date -u +%Y-%m-%d)
+          PREV_TAG=$(gh release list --exclude-drafts --exclude-pre-releases --limit 10 --json tagName \
+            -q "[.[] | select(.tagName != \"$TAG\")][0].tagName // empty" 2>/dev/null || true)
+          if [ -n "$PREV_TAG" ]; then
+            gh release download "$PREV_TAG" --pattern "build_summary.json" --output prev_summary.json 2>/dev/null || true
+          fi
+
+          python .github/scripts/prepare_release.py \
+            --tag "$TAG" \
+            --raw raw_summary.json \
+            --prev prev_summary.json \
+            --out-summary build_summary.json \
+            --out-notes release_notes.md
+
+          mapfile -t FILES < <(find output/tag_lists -type f | sort)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${FILES[@]}" build_summary.json --clobber
+            gh release edit "$TAG" --title "Tag Lists ${TAG}" --notes-file release_notes.md
+          else
+            gh release create "$TAG" "${FILES[@]}" build_summary.json \
+              --title "Tag Lists ${TAG}" \
+              --notes-file release_notes.md
+          fi
